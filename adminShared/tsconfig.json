@@ -1,0 +1,11 @@
+{
+    "extends": "../devTools/tsconfigs/tsconfig.base.json",
+    "compilerOptions": {
+        "outDir": "../itsJustJavascript/adminShared",
+        "rootDir": "."
+    },
+    "references": [
+        { "path": "../packages/@ourworldindata/types" },
+        { "path": "../packages/@ourworldindata/utils" }
+    ]
+}
