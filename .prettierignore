@@ -1,0 +1,12 @@
+.tscache
+/bakedSite
+/localBake
+datasetsExport
+itsJustJavascript
+package.json
+coverage
+packages/@ourworldindata/*/dist/
+dist/
+grapherData/
+.vscode/
+.claude/settings.local.json
