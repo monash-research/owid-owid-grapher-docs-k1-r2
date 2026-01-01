@@ -1,0 +1,29 @@
+// Place your settings in this file to overwrite default and user settings.
+{
+    "editor.insertSpaces": true,
+    "editor.tabSize": 4,
+    "editor.detectIndentation": false,
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "files.insertFinalNewline": false,
+    "search.exclude": {
+        ".yarn": true,
+        "**/itsJustJavascript": true,
+        "bakedSite": true,
+        "yarn.lock": true
+    },
+    "typescript.tsdk": "node_modules/typescript/lib",
+    "typescript.preferences.useAliasesForRenames": false,
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+        "source.fixAll.eslint": "explicit"
+    },
+    "typescript.preferences.importModuleSpecifierEnding": "js",
+    "javascript.preferences.importModuleSpecifierEnding": "js",
+    "[sql]": {
+        "editor.defaultFormatter": "inferrinizzard.prettier-sql-vscode"
+    },
+    "Prettier-SQL.keywordCase": "upper",
+    "Prettier-SQL.SQLFlavourOverride": "mysql",
+    "Prettier-SQL.expressionWidth": 80,
+    "prettier.semi": false
+}
