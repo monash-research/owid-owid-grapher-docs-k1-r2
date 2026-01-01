@@ -1,0 +1,22 @@
+{
+    "version": 1,
+    "include": ["/*"],
+    "exclude": [
+        "/grapher/_grapherRedirects.json",
+        "/explorers/_explorerRedirects.json",
+        "/topicTagGraph.json",
+        "/dods.json",
+        "/*-logo.svg",
+        "/apple-touch-icon.png",
+        "/robots.txt",
+        "/assets/*",
+        "/fonts/*",
+        "/*.css",
+        "/*.js",
+        "/images/*",
+        "/*.woff2",
+        "/*.woff",
+        "/*.ttf",
+        "/*.ico"
+    ]
+}

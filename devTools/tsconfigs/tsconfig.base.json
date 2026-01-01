@@ -1,0 +1,44 @@
+{
+    "extends": "@tsconfig/node22/tsconfig.json",
+    "compilerOptions": {
+        "module": "commonjs",
+        "resolveJsonModule": true,
+        "forceConsistentCasingInFileNames": true,
+        "composite": true,
+
+        "declaration": true,
+        "declarationMap": true,
+
+        "lib": [
+            "dom",
+            "dom.iterable",
+            "es2020",
+            "es2021",
+            "es2022.array", // Array `at`
+            "es2022.error", // Error `cause`
+            "es2022.object", // Object `hasOwn`
+            "es2023.array", // Array `findLast`, `findLastIndex`, `toReversed`, `toSorted`, etc.
+            "es2024.collection", // `Map.groupBy`
+            "es2024.object", // `Object.groupBy`
+            "es2025.collection", // Set `union`, `intersection`, `difference` etc.
+            "es2025.iterator" // Iterator helpers: `map`, `filter`, `reduce`, `some`, `every`, `find`, etc.
+        ],
+
+        "types": ["@testing-library/jest-dom"],
+
+        "alwaysStrict": true,
+        "noImplicitReturns": true,
+        "allowJs": false,
+        "sourceMap": true,
+        "moduleResolution": "bundler",
+        "jsx": "react-jsx",
+
+        "experimentalDecorators": false,
+        "useDefineForClassFields": true,
+        "emitDecoratorMetadata": false,
+
+        "isolatedModules": true,
+
+        "noImplicitOverride": true
+    }
+}

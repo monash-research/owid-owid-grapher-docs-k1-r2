@@ -1,0 +1,39 @@
+// Place your settings in this file to overwrite default and user settings.
+{
+    "editor.insertSpaces": true,
+    "editor.tabSize": 4,
+    "editor.detectIndentation": false,
+    "editor.defaultFormatter": "oxc.oxc-vscode",
+
+    "oxc.fmt.configPath": ".oxfmtrc.json",
+    "files.insertFinalNewline": false,
+    "search.exclude": {
+        ".yarn": true,
+        "**/itsJustJavascript": true,
+        "bakedSite": true,
+        "yarn.lock": true
+    },
+    "typescript.tsdk": "node_modules/typescript/lib",
+    "typescript.preferences.useAliasesForRenames": false,
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+        "source.fixAll.eslint": "explicit"
+    },
+    "typescript.preferences.importModuleSpecifierEnding": "js",
+    "javascript.preferences.importModuleSpecifierEnding": "js",
+    "[sql]": {
+        "editor.defaultFormatter": "ReneSaarsoo.sql-formatter-vsc"
+    },
+    "SQL-Formatter-VSCode.denseOperators": true,
+    "SQL-Formatter-VSCode.linesBetweenQueries": 1,
+    "SQL-Formatter-VSCode.insertSpacesOverride": true,
+    "SQL-Formatter-VSCode.ignoreTabSettings": true,
+    "SQL-Formatter-VSCode.tabSizeOverride": 2,
+    "SQL-Formatter-VSCode.dialect": "mysql",
+    "[typescriptreact]": {
+        "editor.defaultFormatter": "oxc.oxc-vscode"
+    },
+    "[typescript]": {
+        "editor.defaultFormatter": "oxc.oxc-vscode"
+    }
+}
