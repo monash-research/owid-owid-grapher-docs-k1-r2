@@ -1,0 +1,199 @@
+import React from "react"
+import { observer } from "mobx-react"
+import { observable, computed, runInAction, action, makeObservable } from "mobx"
+import { getParentVariableIdFromChartConfig } from "@ourworldindata/utils"
+import {
+    type DbPlainAnalyticsGrapherView,
+    GrapherInterface,
+    ChartRedirect,
+    MinimalTagWithIsTopic,
+    DbChartTagJoin,
+} from "@ourworldindata/types"
+import { Admin } from "./Admin.js"
+import {
+    ChartEditor,
+    Log,
+    ChartEditorManager,
+    fetchMergedGrapherConfigByVariableId,
+} from "./ChartEditor.js"
+import { AdminAppContext, AdminAppContextType } from "./AdminAppContext.js"
+import { ChartEditorView, ChartEditorViewManager } from "./ChartEditorView.js"
+import { References } from "./AbstractChartEditor.js"
+
+interface ChartEditorPageProps {
+    grapherId?: number
+    grapherConfig?: GrapherInterface
+}
+
+@observer
+export class ChartEditorPage
+    extends React.Component<ChartEditorPageProps>
+    implements ChartEditorManager, ChartEditorViewManager<ChartEditor>
+{
+    static override contextType = AdminAppContext
+    declare context: AdminAppContextType
+
+    constructor(props: ChartEditorPageProps) {
+        super(props)
+
+        makeObservable(this, {
+            logs: observable,
+            references: observable,
+            redirects: observable,
+            views: observable,
+            tags: observable,
+            availableTags: observable,
+            forceDatapage: observable.ref,
+        })
+    }
+
+    logs: Log[] = []
+    references: References | undefined = undefined
+    redirects: ChartRedirect[] = []
+    views: DbPlainAnalyticsGrapherView | undefined = undefined
+    tags: DbChartTagJoin[] | undefined = undefined
+    availableTags: MinimalTagWithIsTopic[] | undefined = undefined
+    forceDatapage: boolean | undefined = undefined
+
+    patchConfig: GrapherInterface = {}
+    parentConfig: GrapherInterface | undefined = undefined
+
+    isInheritanceEnabled: boolean | undefined = undefined
+
+    async fetchGrapherConfig(): Promise<void> {
+        const { grapherId, grapherConfig } = this.props
+        if (grapherId !== undefined) {
+            this.patchConfig = await this.context.admin.getJSON(
+                `/api/charts/${grapherId}.patchConfig.json`
+            )
+        } else if (grapherConfig) {
+            this.patchConfig = grapherConfig
+        }
+    }
+
+    async fetchParentConfig(): Promise<void> {
+        const { grapherId, grapherConfig } = this.props
+        if (grapherId !== undefined) {
+            const [parent, settings] = await Promise.all([
+                this.context.admin.getJSON(
+                    `/api/charts/${grapherId}.parent.json`
+                ),
+                this.context.admin.getJSON(
+                    `/api/charts/${grapherId}.settings.json`
+                ),
+            ])
+            this.parentConfig = parent?.config
+            this.isInheritanceEnabled = parent?.isActive ?? true
+            this.forceDatapage = settings?.forceDatapage ?? false
+        } else if (grapherConfig) {
+            const parentIndicatorId =
+                getParentVariableIdFromChartConfig(grapherConfig)
+            if (parentIndicatorId) {
+                this.parentConfig = await fetchMergedGrapherConfigByVariableId(
+                    this.context.admin,
+                    parentIndicatorId
+                )
+            }
+            this.isInheritanceEnabled = true
+            this.forceDatapage = false
+        } else {
+            this.isInheritanceEnabled = true
+            this.forceDatapage = false
+        }
+    }
+
+    async fetchLogs(): Promise<void> {
+        const { grapherId } = this.props
+        const { admin } = this.context
+        const json =
+            grapherId === undefined
+                ? {}
+                : await admin.getJSON(`/api/charts/${grapherId}.logs.json`)
+        runInAction(() => (this.logs = json.logs))
+    }
+
+    async fetchRefs(): Promise<void> {
+        const { grapherId } = this.props
+        const { admin } = this.context
+        const json =
+            grapherId === undefined
+                ? {}
+                : await admin.getJSON(
+                      `/api/charts/${grapherId}.references.json`
+                  )
+        runInAction(() => (this.references = json.references))
+    }
+
+    async fetchRedirects(): Promise<void> {
+        const { grapherId } = this.props
+        const { admin } = this.context
+        const json =
+            grapherId === undefined
+                ? {}
+                : await admin.getJSON(`/api/charts/${grapherId}.redirects.json`)
+        runInAction(() => (this.redirects = json.redirects))
+    }
+
+    async fetchViews(): Promise<void> {
+        const { grapherId } = this.props
+        const { admin } = this.context
+        const json =
+            grapherId === undefined
+                ? {}
+                : await admin.getJSON(`/api/charts/${grapherId}.views.json`)
+        runInAction(() => (this.views = json.views))
+    }
+
+    async fetchTags(): Promise<void> {
+        const { grapherId } = this.props
+        const { admin } = this.context
+        const json =
+            grapherId === undefined
+                ? {}
+                : await admin.getJSON(`/api/charts/${grapherId}.tags.json`)
+        runInAction(() => (this.tags = json.tags))
+    }
+
+    async fetchAvailableTags() {
+        const json = (await this.admin.getJSON("/api/tags.json")) as any
+        this.availableTags = json.tags
+    }
+
+    @computed get admin(): Admin {
+        return this.context.admin
+    }
+
+    @computed get editor(): ChartEditor {
+        return new ChartEditor({ manager: this })
+    }
+
+    @action.bound refresh(): void {
+        void this.fetchGrapherConfig()
+        void this.fetchParentConfig()
+        void this.fetchLogs()
+        void this.fetchRefs()
+        void this.fetchRedirects()
+        void this.fetchViews()
+        void this.fetchTags()
+        void this.fetchAvailableTags()
+    }
+
+    override componentDidMount(): void {
+        this.refresh()
+    }
+
+    override componentDidUpdate(
+        prevProps: Readonly<{
+            grapherId?: number
+            grapherConfig?: GrapherInterface
+        }>
+    ): void {
+        if (prevProps.grapherId !== this.props.grapherId) {
+            void this.fetchTags()
+        }
+    }
+
+    override render(): React.ReactElement {
+        return <ChartEditorView manager={this} />
+    }
+}
